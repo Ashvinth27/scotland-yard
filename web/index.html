@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="game-token" content="__SESSION_TOKEN__">
+<meta name="theme-color" content="#10131A">
+<title>Scotland Yard</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M2 5h26v7a3 3 0 0 0 0 6v7H2v-7a3 3 0 0 0 0-6z' fill='%23F3F0E8'/%3E%3Cpath d='M10 9.5l10 11M20 9.5l-10 11' stroke='%2310131A' stroke-width='3.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-screen="menu">
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-TAXI" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6" class="f-TAXI"/><path d="M5 13l2-5h10l2 5v5h-3v-1.5H8V18H5z" class="f-night"/><path d="M8.4 9.6h7.2l1 2.9H7.4z" class="f-TAXI"/></symbol>
+  <symbol id="i-BUS" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="2" class="f-BUS"/><path d="M6 5h12v12h-1.5v2H14v-2h-4v2H7.5v-2H6z" class="f-night"/><path d="M7.7 7h8.6v5H7.7z" class="f-BUS"/></symbol>
+  <symbol id="i-METRO" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" class="f-METRO"/><path d="M6 17V7h2.6L12 12.5 15.4 7H18v10h-2.5v-5.7L12 16.5l-3.5-5.2V17z" class="f-night"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-6.5 10-6.5S22 12 22 12s-4 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+</svg>
+<main id="menu" class="menu" hidden></main>
+<div id="game" class="game" hidden>
+  <header class="topbar">
+    <svg class="logo" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 5h26v7a3 3 0 0 0 0 6v7H2v-7a3 3 0 0 0 0-6z" class="f-ticket"/><path d="M10 9.5l10 11M20 9.5l-10 11" class="logo-x"/></svg>
+    <h1>Scotland Yard</h1>
+    <p id="round" class="round"></p>
+    <div class="top-actions"><button class="btn" data-action="help">Help</button><button class="btn" data-action="options">Menu</button></div>
+  </header>
+  <div class="table">
+    <section class="map-panel" aria-label="City map">
+      <div class="map-stage" id="stage" tabindex="0" role="group" aria-label="Map of New Veridian. Use the arrow keys to pan, plus and minus to zoom, zero to fit.">
+        <svg id="map" viewBox="0 0 1152 864" xmlns="http://www.w3.org/2000/svg">
+          <image id="board" href="/board.svg" x="0" y="0" width="1152" height="864"/>
+          <g id="network"></g><g id="highlights"></g><g id="stations"></g><g id="suspects"></g><g id="reveals"></g><g id="tokens"></g>
+        </svg>
+        <div id="map-loading" class="map-loading">Loading the map…</div>
+        <button id="whole" class="btn whole" data-action="fit" hidden>Show whole map</button>
+        <div id="spotted" class="spotted" aria-hidden="true" hidden></div>
+        <div id="tooltip" class="tooltip" aria-hidden="true" hidden></div>
+      </div>
+      <div id="recent" class="recent"></div>
+    </section>
+    <aside class="panel" id="panel" aria-label="Your move">
+      <div id="coach"></div><div id="turn"></div><div id="moves"></div><div id="tip"></div><div id="tickets"></div><div id="go"></div>
+    </aside>
+  </div>
+</div>
+<div id="notice" class="notice" hidden><span id="notice-text"></span><button id="notice-action" class="btn cream" hidden></button></div>
+<div id="live" class="sr-only" role="status" aria-live="polite"></div>
+<dialog id="help" aria-labelledby="help-title"></dialog>
+<dialog id="options" aria-labelledby="options-title"></dialog>
+<dialog id="details" class="wide" aria-labelledby="details-title"></dialog>
+<dialog id="rules" aria-labelledby="rules-title"></dialog>
+<dialog id="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="confirm" aria-labelledby="confirm-title"></dialog>
+<noscript><p class="noscript">Scotland Yard needs JavaScript to run.</p></noscript>
+<script src="/app.js"></script>
+</body>
+</html>
